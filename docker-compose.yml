@@ -1,0 +1,45 @@
+version: '3.8'
+services:
+  db_users:
+    image: postgres:14
+    container_name: db_users
+    environment:
+      - POSTGRES_DB=users_db
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_users_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  db_travels:
+    image: postgres:14
+    container_name: db_travels
+    environment:
+      - POSTGRES_DB=travels_db
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5433:5432"
+    volumes:
+      - db_travels_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  db_reservations:
+    image: postgres:14
+    container_name: db_reservations
+    environment:
+      - POSTGRES_DB=reservations_db
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5434:5432"
+    volumes:
+      - db_reservations_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  db_users_data:
+  db_travels_data:
+  db_reservations_data:

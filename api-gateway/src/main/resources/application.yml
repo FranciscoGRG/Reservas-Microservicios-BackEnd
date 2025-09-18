@@ -1,0 +1,22 @@
+server:
+  port: 8082 # Puerto por defecto para el API Gateway
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: users-service
+          uri: lb://users-service # 'lb' para 'load balancer'
+          predicates:
+            - Path=/api/v1/users/**
+        - id: travels-service
+          uri: lb://travels-service
+          predicates:
+            - Path=/api/v1/travels/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/ # URL de tu Eureka Server
