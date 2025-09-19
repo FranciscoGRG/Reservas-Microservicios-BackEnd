@@ -1,0 +1,62 @@
+package com.fran.users_service.app.services;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.fran.users_service.app.dtos.AuthResponseDto;
+import com.fran.users_service.app.dtos.LoginRequestDto;
+import com.fran.users_service.app.dtos.RegisterRequestDto;
+import com.fran.users_service.app.models.User;
+import com.fran.users_service.app.repositories.IUserRepository;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private IUserRepository repository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired 
+    private JwtService jwtService;
+
+
+    public AuthResponseDto register (RegisterRequestDto request ) {
+        if(repository.existsByEmail(request.email())){
+            throw new RuntimeException("El email ya esta en uso");
+        }
+
+        User user = new User();
+        user.setName(request.name());
+        user.setEmail(request.email());
+        user.setPhone(request.phone());
+        user.setPassword(passwordEncoder.encode(request.password()));
+
+        User userSaved = repository.save(user);
+
+        String token = jwtService.generateToken(userSaved.getEmail(), userSaved.getRol());
+        return new AuthResponseDto(token, userSaved.getEmail(), userSaved.getRol());
+    }
+
+    public AuthResponseDto login (LoginRequestDto request) {
+        User user = repository.findByEmail(request.email()).orElseThrow( () -> new RuntimeException("Usuario no encontrado"));
+
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw new RuntimeException("Usuario o contraseña incorrectos");
+        }
+
+        String token = jwtService.generateToken(user.getEmail(), user.getRol());
+        return new AuthResponseDto(token, user.getEmail(), user.getRol());
+    }
+
+    public User getProfile(String email) {
+        return repository.findByEmail(email).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    }
+
+
+
+
+
+}
