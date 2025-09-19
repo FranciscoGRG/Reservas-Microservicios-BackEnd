@@ -1,15 +1,15 @@
 package com.fran.users_service.app.config;
 
 import java.util.Collections;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService; // 
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.fran.users_service.app.repositories.IUserRepository;
 import com.fran.users_service.app.services.JwtService;
 
 import io.jsonwebtoken.io.IOException;
@@ -19,12 +19,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @Component
-public class JwtAuthFilter extends OncePerRequestFilter{
-    @Autowired
-    private JwtService jwtService;
+public class JwtAuthFilter extends OncePerRequestFilter {
 
     @Autowired
-    private IUserRepository repository;
+    private JwtService jwtService;
+    @Autowired
+    private UserDetailsService userDetailsService; // 
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -42,22 +42,17 @@ public class JwtAuthFilter extends OncePerRequestFilter{
         final String email = jwtService.extractEmail(jwt);
 
         if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            // Buscar usuario en la BD
-            var user = repository.findByEmail(email).orElse(null);
-
-            if (user != null && jwtService.validateToken(jwt, user.getEmail())) {
-                // Crear autenticación en Spring Security
-                UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(
-                                user.getEmail(),
-                                null,
-                                Collections.emptyList()
-                        );
+            UserDetails userDetails = this.userDetailsService.loadUserByUsername(email); // 
+            if (jwtService.validateToken(jwt, userDetails)) { // 
+                UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
+                    userDetails,
+                    null,
+                    userDetails.getAuthorities()
+                );
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                 SecurityContextHolder.getContext().setAuthentication(authToken);
             }
         }
-
         filterChain.doFilter(request, response);
     }
 }
