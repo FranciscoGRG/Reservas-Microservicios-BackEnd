@@ -5,16 +5,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fran.users_service.app.dtos.AuthResponseDto;
 import com.fran.users_service.app.dtos.LoginRequestDto;
 import com.fran.users_service.app.dtos.RegisterRequestDto;
+import com.fran.users_service.app.dtos.UserDTO;
 import com.fran.users_service.app.models.User;
 import com.fran.users_service.app.services.UserService;
 
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
 
 
 @RestController
@@ -38,7 +42,9 @@ public class UserController {
     public ResponseEntity<User> profile(@AuthenticationPrincipal UserDetails userDetails) {
         return ResponseEntity.ok(service.getProfile(userDetails.getUsername()));
     }
-    
-    
-    
+
+    @GetMapping("/profile/{email}")
+    public ResponseEntity<UserDTO> getProfileByEmail(@PathVariable String email) {
+        return ResponseEntity.ok(service.getProfileByEmail(email));
+    }
 }

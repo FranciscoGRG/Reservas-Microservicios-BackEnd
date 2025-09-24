@@ -41,6 +41,28 @@
             "mainClass": "com.fran.users_service.app.UsersServiceApplication",
             "projectName": "users-service",
             "args": "",
+            "envFile": "${workspaceFolder}/.env",
+            "vmArgs": " -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=34657 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dspring.jmx.enabled=true -Djava.rmi.server.hostname=localhost -Dspring.application.admin.enabled=true -Dspring.boot.project.name=users-service"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-CatalogoViajesApplication<travels-service>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.fran.catalogoviajes.app.CatalogoViajesApplication",
+            "projectName": "travels-service",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env",
+            "vmArgs": " -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=33009 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dspring.jmx.enabled=true -Djava.rmi.server.hostname=localhost -Dspring.application.admin.enabled=true -Dspring.boot.project.name=travels-service"
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-ReservationsServiceApplication<reservations-service>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.fran.reservations_service.app.ReservationsServiceApplication",
+            "projectName": "reservations-service",
+            "args": "",
             "envFile": "${workspaceFolder}/.env"
         }
     ]

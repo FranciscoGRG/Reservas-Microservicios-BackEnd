@@ -15,6 +15,10 @@ spring:
           uri: lb://travels-service
           predicates:
             - Path=/api/v1/travels/**
+        - id: reservations-service
+          uri: lb:/reservations-service
+          predicates:
+          - Path=/api/v1/reservations/**
 
 eureka:
   client:

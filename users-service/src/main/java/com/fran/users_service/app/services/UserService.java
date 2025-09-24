@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.fran.users_service.app.dtos.AuthResponseDto;
 import com.fran.users_service.app.dtos.LoginRequestDto;
 import com.fran.users_service.app.dtos.RegisterRequestDto;
+import com.fran.users_service.app.dtos.UserDTO;
 import com.fran.users_service.app.models.User;
 import com.fran.users_service.app.repositories.IUserRepository;
 
@@ -55,8 +56,7 @@ public class UserService {
         return repository.findByEmail(email).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
     }
 
-
-
-
-
+    public UserDTO getProfileByEmail(String email) {
+        return repository.findUserDTOByEmail(email).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    }
 }
