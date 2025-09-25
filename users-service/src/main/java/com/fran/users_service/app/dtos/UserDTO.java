@@ -8,6 +8,13 @@ public class UserDTO implements Serializable {
     private String email;
     private String phone;
 
+    public UserDTO(Long id, String name, String email, String phone) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+    }
+
     public Long getId() {
         return id;
     }

@@ -16,7 +16,7 @@ spring:
           predicates:
             - Path=/api/v1/travels/**
         - id: reservations-service
-          uri: lb:/reservations-service
+          uri: lb://reservations-service
           predicates:
           - Path=/api/v1/reservations/**
 

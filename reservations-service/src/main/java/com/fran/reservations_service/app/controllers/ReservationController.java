@@ -13,6 +13,8 @@ import com.fran.reservations_service.app.services.ReservationService;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RestController
@@ -31,6 +33,12 @@ public class ReservationController {
     public ResponseEntity<List<Reservation>> getReservationsByUser(@PathVariable String userEmail) {
         return ResponseEntity.ok(service.getReservationByUser(userEmail));
     }
+
+    @GetMapping("/prueba")
+    public String prueba() {
+        return "Esto es una funcion de prueba para probar la conexion";
+    }
+    
     
     
 }
