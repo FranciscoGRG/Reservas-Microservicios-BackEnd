@@ -71,7 +71,7 @@ public boolean validateToken(String token, UserDetails userDetails) {
         return claimsResolver.apply(claims);
     }
 
-    private Claims extractAllClaims(String token) {
+    public Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey()) // ✅ ahora con Key
                 .build()
@@ -81,5 +81,18 @@ public boolean validateToken(String token, UserDetails userDetails) {
 
     private boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
+    }
+
+    //Seguridad global
+    public boolean isTokenValid(String token){
+        try {
+            Jwts.parserBuilder()
+                .setSigningKey(getSigningKey())
+                .build()
+                .parseClaimsJws(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

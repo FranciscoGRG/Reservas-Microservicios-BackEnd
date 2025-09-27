@@ -20,17 +20,9 @@ public class ReservationService {
     private IReservationRepository reservationRepository;
 
     @Autowired
-    private IUserClient userClient;
-
-    @Autowired
     private ITravelCliente travelClient;
 
     public Reservation createReservation(String userEmail, Long travelId){
-        try {
-            userClient.getProfileByEmail(userEmail);
-        } catch (FeignException e) {
-            throw new RuntimeException("El usuario con email " + userEmail + " no existe");
-        }
 
         try {
             travelClient.getTravelById(travelId);
