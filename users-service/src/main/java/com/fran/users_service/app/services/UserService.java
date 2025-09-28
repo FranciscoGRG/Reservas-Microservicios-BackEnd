@@ -20,12 +20,11 @@ public class UserService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @Autowired 
+    @Autowired
     private JwtService jwtService;
 
-
-    public AuthResponseDto register (RegisterRequestDto request ) {
-        if(repository.existsByEmail(request.email())){
+    public AuthResponseDto register(RegisterRequestDto request) {
+        if (repository.existsByEmail(request.email())) {
             throw new RuntimeException("El email ya esta en uso");
         }
 
@@ -41,8 +40,9 @@ public class UserService {
         return new AuthResponseDto(token, userSaved.getEmail(), userSaved.getRol());
     }
 
-    public AuthResponseDto login (LoginRequestDto request) {
-        User user = repository.findByEmail(request.email()).orElseThrow( () -> new RuntimeException("Usuario no encontrado"));
+    public AuthResponseDto login(LoginRequestDto request) {
+        User user = repository.findByEmail(request.email())
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
         if (!passwordEncoder.matches(request.password(), user.getPassword())) {
             throw new RuntimeException("Usuario o contraseña incorrectos");
@@ -58,5 +58,22 @@ public class UserService {
 
     public UserDTO getProfileByEmail(String email) {
         return repository.findUserDTOByEmail(email).orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    }
+
+    public void deleteUser(Long id) {
+        User user = repository.findById(id).orElseThrow(() -> new RuntimeException("El user no existe"));
+        repository.delete(user);
+    }
+
+    public User updatedUser(Long id, User updatedUser) {
+        User existingUser = repository.findById(id).orElseThrow(() -> new RuntimeException("El user no existe"));
+
+        existingUser.setName(updatedUser.getName());
+        existingUser.setEmail(updatedUser.getEmail());
+        existingUser.setPhone(updatedUser.getPhone());
+        existingUser.setRol(updatedUser.getRol());
+        existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
+        
+        return repository.save(existingUser);
     }
 }

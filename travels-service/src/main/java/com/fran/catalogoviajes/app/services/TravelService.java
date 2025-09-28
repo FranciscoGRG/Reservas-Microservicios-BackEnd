@@ -30,4 +30,15 @@ public class TravelService {
     public void deleteById(Long id){
         repository.deleteById(id);
     }
+
+    public Travel update(Long id, Travel updatedTravel) {
+        Travel existingTravel = repository.findById(id).orElseThrow(() -> new RuntimeException("No se ha encontrado el travel con id: " + id));
+
+        existingTravel.setCity(updatedTravel.getCity());
+        existingTravel.setCountry(updatedTravel.getCountry());
+        existingTravel.setDescription(updatedTravel.getDescription());
+        existingTravel.setBasePrice(updatedTravel.getBasePrice());
+
+        return repository.save(existingTravel);
+    }
 }
