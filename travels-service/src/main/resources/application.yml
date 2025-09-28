@@ -1,9 +1,9 @@
 server:
-  port: 8081 # Elige un puerto diferente para cada microservicio
+  port: 8081 
 
 spring:
   application:
-    name: travels-service # ¡Este nombre debe coincidir con el del API Gateway!
+    name: travels-service 
   datasource:
     url: jdbc:postgresql://localhost:5433/travels_db
     username: user
@@ -20,4 +20,4 @@ eureka:
     hostname: localhost
   client:
     serviceUrl:
-      defaultZone: http://localhost:8761/eureka/ # La URL de tu Eureka Server
+      defaultZone: http://localhost:8761/eureka/ 

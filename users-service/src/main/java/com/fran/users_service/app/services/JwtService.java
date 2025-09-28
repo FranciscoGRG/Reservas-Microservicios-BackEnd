@@ -52,12 +52,10 @@ public boolean validateToken(String token, UserDetails userDetails) {
     return (userEmail.equals(userDetails.getUsername())) && !isTokenExpired(token);
 }
 
-    // Extraer email del subject
     public String extractEmail(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
-    // Extraer rol del token
     public String extractRol(String token) {
         return extractAllClaims(token).get("rol", String.class);
     }
@@ -73,7 +71,7 @@ public boolean validateToken(String token, UserDetails userDetails) {
 
     public Claims extractAllClaims(String token) {
         return Jwts.parserBuilder()
-                .setSigningKey(getSigningKey()) // ✅ ahora con Key
+                .setSigningKey(getSigningKey())
                 .build()
                 .parseClaimsJws(token)
                 .getBody();
@@ -83,7 +81,6 @@ public boolean validateToken(String token, UserDetails userDetails) {
         return extractExpiration(token).before(new Date());
     }
 
-    //Seguridad global
     public boolean isTokenValid(String token){
         try {
             Jwts.parserBuilder()

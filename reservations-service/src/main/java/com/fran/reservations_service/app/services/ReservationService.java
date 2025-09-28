@@ -7,11 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fran.reservations_service.app.clients.ITravelCliente;
-import com.fran.reservations_service.app.clients.IUserClient;
+import com.fran.reservations_service.app.dtos.Travel;
+import com.fran.reservations_service.app.exceptions.ResourceNotFoundException;
 import com.fran.reservations_service.app.models.Reservation;
 import com.fran.reservations_service.app.repositories.IReservationRepository;
 
 import feign.FeignException;
+import feign.FeignException.NotFound;
 
 @Service
 public class ReservationService {
@@ -22,17 +24,24 @@ public class ReservationService {
     @Autowired
     private ITravelCliente travelClient;
 
-    public Reservation createReservation(String userEmail, Long travelId){
+    public Reservation createReservation(String userEmail, Long travelId) {
 
+        Travel travelDto;
+        
         try {
-            travelClient.getTravelById(travelId);
+            travelDto = travelClient.getTravelById(travelId);
         } catch (FeignException e) {
-            throw new RuntimeException("El viaje con id: " + travelId + " no existe");
+             throw new RuntimeException("Error al comunicarse con el servicio de viajes: " + e.getMessage());
+        }
+
+        if (travelDto == null) {
+            throw new ResourceNotFoundException("El viaje con ID: " + travelId + " no existe.");
         }
 
         Reservation reservation = new Reservation();
         reservation.setUserEmail(userEmail);
-        reservation.setTravelId(travelId);
+
+        reservation.setTravelId(travelDto.getId()); 
         reservation.setReservationDate(LocalDateTime.now());
 
         return reservationRepository.save(reservation);

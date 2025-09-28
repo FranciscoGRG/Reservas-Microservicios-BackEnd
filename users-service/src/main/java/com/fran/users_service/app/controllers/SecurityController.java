@@ -25,20 +25,16 @@ public class SecurityController {
 
     @GetMapping("/validate-token")
     public ResponseEntity<String> validateToken(@RequestHeader(HttpHeaders.AUTHORIZATION) String authHeader) {
-        // Asume que el formato es "Bearer [token]"
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            // Esto ya debería ser capturado por el Gateway, pero es buena práctica
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        String token = authHeader.substring(7); // Extraer el token sin "Bearer "
+        String token = authHeader.substring(7);
 
         if (jwtService.isTokenValid(token)) {
             Claims claims = jwtService.extractAllClaims(token);
-            // DEVOLVEMOS SOLO EL EMAIL (SUBJECT) COMO UN STRING
             return ResponseEntity.ok(claims.getSubject());
         } else {
-            // Token inválido/expirado
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
     }

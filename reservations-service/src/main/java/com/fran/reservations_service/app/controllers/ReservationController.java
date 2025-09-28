@@ -23,7 +23,6 @@ public class ReservationController {
     @Autowired
     private ReservationService service;
 
-    // Método createReservation: NO necesita cambios (ya lo corregimos)
     @PostMapping("/create/{travelId}")
     public ResponseEntity<Reservation> createReservation(
             @RequestHeader("X-User-Email") String userEmail,
@@ -33,16 +32,13 @@ public class ReservationController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdReservation);
     }
 
-    // CAMBIO CLAVE: Eliminar la variable de la URL y usar la cabecera.
-    @GetMapping // Nueva ruta: /api/v1/reservations
+    @GetMapping
     public ResponseEntity<List<Reservation>> getReservationsByUser(
-            @RequestHeader("X-User-Email") String userEmail) { // <-- Lee el email validado
+            @RequestHeader("X-User-Email") String userEmail) {
 
-        // El usuario solo puede ver sus propias reservas
         return ResponseEntity.ok(service.getReservationByUser(userEmail));
     }
 
-    // Método prueba: NO necesita cambios
     @GetMapping("/prueba")
     public String prueba() {
         return "Esto es una funcion de prueba para probar la conexion";
