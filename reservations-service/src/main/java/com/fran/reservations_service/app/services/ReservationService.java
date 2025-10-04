@@ -56,24 +56,24 @@ public class ReservationService {
         reservationRepository.delete(reservation);
     }
 
-    public Reservation update(Reservation updatedReservation, Long id) {
-        Reservation existingReservation = reservationRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("La reserva con el id: " + id + " no existe"));
+    // public Reservation update(Reservation updatedReservation, Long id) {
+    //     Reservation existingReservation = reservationRepository.findById(id)
+    //             .orElseThrow(() -> new ResourceNotFoundException("La reserva con el id: " + id + " no existe"));
 
-        Travel travelDto;
+    //     Travel travelDto;
 
-        try {
-            travelDto = travelClient.getTravelById(updatedReservation.getTravelId());
-        } catch (FeignException e) {
-            throw new RuntimeException("Error al comunicarse con el servicio de viajes: " + e.getMessage());
-        }
+    //     try {
+    //         travelDto = travelClient.getTravelById(updatedReservation.getTravelId());
+    //     } catch (FeignException e) {
+    //         throw new RuntimeException("Error al comunicarse con el servicio de viajes: " + e.getMessage());
+    //     }
 
-        if (travelDto == null) {
-            throw new ResourceNotFoundException("El viaje con ID: " + updatedReservation.getTravelId() + " no existe.");
-        }
+    //     if (travelDto == null) {
+    //         throw new ResourceNotFoundException("El viaje con ID: " + updatedReservation.getTravelId() + " no existe.");
+    //     }
 
-        existingReservation.setTravelId(updatedReservation.getTravelId());
+    //     existingReservation.setTravelId(updatedReservation.getTravelId());
 
-        return reservationRepository.save(existingReservation);
-    }
+    //     return reservationRepository.save(existingReservation);
+    // }
 }

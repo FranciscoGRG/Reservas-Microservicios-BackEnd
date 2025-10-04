@@ -44,11 +44,6 @@ public class ReservationController {
         return ResponseEntity.ok(service.getReservationByUser(userEmail));
     }
 
-    @GetMapping("/prueba")
-    public String prueba() {
-        return "Esto es una funcion de prueba para probar la conexion";
-    }
-
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteReservation(@PathVariable("id") Long reservationId) {
         try {
@@ -61,17 +56,17 @@ public class ReservationController {
         }
     }
 
-    @PutMapping("{id}")
-    public ResponseEntity<Reservation> updateReservation(@PathVariable("id") Long id, @RequestBody Reservation updatedReservation) {
-        try {
-            service.update(updatedReservation, id);
-            updatedReservation.setId(id);
-            return ResponseEntity.ok(updatedReservation);
-        } catch (ResourceNotFoundException e) {
-            return ResponseEntity.notFound().build();
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().build();
-        }
-    }
+    // @PutMapping("{id}")
+    // public ResponseEntity<Reservation> updateReservation(@PathVariable("id") Long id, @RequestBody Reservation updatedReservation) {
+    //     try {
+    //         service.update(updatedReservation, id);
+    //         updatedReservation.setId(id);
+    //         return ResponseEntity.ok(updatedReservation);
+    //     } catch (ResourceNotFoundException e) {
+    //         return ResponseEntity.notFound().build();
+    //     } catch (Exception e) {
+    //         return ResponseEntity.internalServerError().build();
+    //     }
+    // }
 
 }
