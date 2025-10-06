@@ -1,5 +1,7 @@
 package com.fran.users_service.app.services;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -7,6 +9,7 @@ import org.springframework.stereotype.Service;
 import com.fran.users_service.app.dtos.AuthResponseDto;
 import com.fran.users_service.app.dtos.LoginRequestDto;
 import com.fran.users_service.app.dtos.RegisterRequestDto;
+import com.fran.users_service.app.dtos.UpdateUserDTO;
 import com.fran.users_service.app.dtos.UserDTO;
 import com.fran.users_service.app.models.User;
 import com.fran.users_service.app.repositories.IUserRepository;
@@ -73,7 +76,31 @@ public class UserService {
         existingUser.setPhone(updatedUser.getPhone());
         existingUser.setRol(updatedUser.getRol());
         existingUser.setPassword(passwordEncoder.encode(updatedUser.getPassword()));
-        
+
         return repository.save(existingUser);
+    }
+
+    public User updateUserProfile(Long userIdFromToken, UpdateUserDTO updateDto) {
+        User existingUser = repository.findById(userIdFromToken)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        if (updateDto.getName() != null && !updateDto.getName().isBlank()) {
+            existingUser.setName(updateDto.getName());
+        }
+
+        if (updateDto.getNewPassword() != null && !updateDto.getNewPassword().isBlank()) {
+            if (updateDto.getCurrentPassword() == null
+                    || !passwordEncoder.matches(updateDto.getCurrentPassword(), existingUser.getPassword())) {
+                throw new RuntimeException("La contraseña actual es incorrecta o esta vacia");
+            }
+
+            existingUser.setPassword(passwordEncoder.encode(updateDto.getNewPassword()));
+        }
+
+        return repository.save(existingUser);
+    }
+
+    public Optional<Long> findIdByEmail(String email) {
+        return repository.findIdByEmail(email);
     }
 }

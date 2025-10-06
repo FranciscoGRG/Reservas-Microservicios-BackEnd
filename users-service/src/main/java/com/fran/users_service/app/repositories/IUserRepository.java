@@ -18,4 +18,7 @@ public interface IUserRepository extends JpaRepository<User, Long> {
 
     @Query("SELECT new com.fran.users_service.app.dtos.UserDTO(u.id, u.name, u.email, u.phone) FROM User u WHERE u.email = :email")
     Optional<UserDTO> findUserDTOByEmail(@Param("email") String email);
+
+    @Query("SELECT u.id FROM User u WHERE u.email = :email")
+    Optional<Long> findIdByEmail(@Param("email") String email);
 }
