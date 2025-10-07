@@ -1,5 +1,6 @@
 package com.fran.users_service.app.services;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +26,10 @@ public class UserService {
 
     @Autowired
     private JwtService jwtService;
+
+    public List<User> findAll() {
+        return repository.findAll();
+    }
 
     public AuthResponseDto register(RegisterRequestDto request) {
         if (repository.existsByEmail(request.email())) {

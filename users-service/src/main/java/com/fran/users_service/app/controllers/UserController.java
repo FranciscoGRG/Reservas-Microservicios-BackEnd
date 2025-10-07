@@ -1,5 +1,6 @@
 package com.fran.users_service.app.controllers;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,4 +87,10 @@ public class UserController {
             return ResponseEntity.internalServerError().build();
         }
     }
+
+    @GetMapping("/findAll")
+    public ResponseEntity<List<User>> findAll() {
+        return ResponseEntity.ok(service.findAll());
+    }
+
 }
