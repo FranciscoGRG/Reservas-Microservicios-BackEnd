@@ -16,8 +16,16 @@ public class Travel {
     private String country;
     private String description;
     private Double basePrice;
-    
+
     public Travel() {
+    }
+
+    public Travel(Long id, String city, String country, String description, Double basePrice) {
+        this.id = id;
+        this.city = city;
+        this.country = country;
+        this.description = description;
+        this.basePrice = basePrice;
     }
 
     public Long getId() {
@@ -66,5 +74,4 @@ public class Travel {
                 + ", basePrice=" + basePrice + "]";
     }
 
-    
 }
