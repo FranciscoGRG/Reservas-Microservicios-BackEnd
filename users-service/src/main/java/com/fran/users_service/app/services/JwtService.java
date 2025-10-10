@@ -1,4 +1,5 @@
 package com.fran.users_service.app.services;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -18,18 +19,16 @@ import java.util.function.Function;
 public class JwtService {
 
     @Value("${jwt.secret}")
-    private String secretKey; // debe estar en base64
+    private String secretKey;
 
-    @Value("${jwt.expiration}") // en milisegundos
+    @Value("${jwt.expiration}")
     private long jwtExpiration;
 
-    // 🔑 Convierte el secret en una Key segura
     private Key getSigningKey() {
         byte[] keyBytes = Base64.getDecoder().decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    // Crear token con claims personalizados (ej: rol)
     public String generateToken(String email, String rol) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("rol", rol);
@@ -42,15 +41,14 @@ public class JwtService {
                 .setSubject(subject) // email
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpiration))
-                .signWith(getSigningKey(), SignatureAlgorithm.HS256) // ✅ forma actual
+                .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
 
-    // Validar token contra usuario
-public boolean validateToken(String token, UserDetails userDetails) {
-    final String userEmail = extractEmail(token);
-    return (userEmail.equals(userDetails.getUsername())) && !isTokenExpired(token);
-}
+    public boolean validateToken(String token, UserDetails userDetails) {
+        final String userEmail = extractEmail(token);
+        return (userEmail.equals(userDetails.getUsername())) && !isTokenExpired(token);
+    }
 
     public String extractEmail(String token) {
         return extractClaim(token, Claims::getSubject);
@@ -81,12 +79,12 @@ public boolean validateToken(String token, UserDetails userDetails) {
         return extractExpiration(token).before(new Date());
     }
 
-    public boolean isTokenValid(String token){
+    public boolean isTokenValid(String token) {
         try {
             Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
-                .build()
-                .parseClaimsJws(token);
+                    .setSigningKey(getSigningKey())
+                    .build()
+                    .parseClaimsJws(token);
             return true;
         } catch (Exception e) {
             return false;

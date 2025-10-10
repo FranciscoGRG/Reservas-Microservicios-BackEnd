@@ -21,7 +21,7 @@ public class SecurityConfig {
             .formLogin(ServerHttpSecurity.FormLoginSpec::disable)
             .httpBasic(ServerHttpSecurity.HttpBasicSpec::disable)
             .authorizeExchange(exchanges -> exchanges.anyExchange().permitAll())
-            .cors(cors -> {}); // ⚡ habilita CORS usando el bean de abajo
+            .cors(cors -> {}); 
 
         return http.build();
     }
